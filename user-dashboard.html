@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Dashboard | PotholeSense</title>
+
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="/" class="logo">PotholeSense</a>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">Dashboard</a>
+            <a href="#analysis" class="nav-link">AI Analysis</a>
+            <a href="#repair-verification" class="nav-link">Repair Verification</a>
+            <a href="#history" class="nav-link">Analysis History</a>
+            <a href="#profile" class="nav-link">My Profile</a>
+        </nav>
+
+        <button type="button" id="logoutBtn" class="logout logout-btn">
+            Logout
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+
+            <div>
+                <p class="eyebrow">USER DASHBOARD</p>
+
+                <h1>
+                    Welcome Back, <span id="welcomeName">User</span>!
+                </h1>
+
+                <p class="subtitle">
+                    Monitor road conditions with AI-powered analysis.
+                </p>
+            </div>
+
+            <div class="user-avatar" id="userAvatar">U</div>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid" id="dashboard">
+
+            <div class="stat-card">
+                <span class="stat-icon">📷</span>
+                <p>Total Analyses</p>
+                <h2 id="totalAnalyses">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">🕳️</span>
+                <p>Potholes Detected</p>
+                <h2 id="potholeCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">🛣️</span>
+                <p>Normal Roads</p>
+                <h2 id="normalCount">0</h2>
+            </div>
+
+        </section>
+
+
+        <!-- AI ANALYSIS -->
+        <section class="dashboard-section" id="analysis">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">AI POWERED</p>
+                    <h2>Road Condition Analysis</h2>
+
+                    <p>
+                        Upload a road image to classify it as
+                        Pothole or Normal using YOLOv8.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="upload-card">
+
+                <div class="upload-area" id="uploadArea">
+
+                    <div class="upload-icon">📤</div>
+
+                    <h3>Upload Road Image</h3>
+
+                    <p>
+                        Drag and drop your image here or browse files.
+                    </p>
+
+                    <input
+                        type="file"
+                        id="roadImage"
+                        accept="image/jpeg,image/png,image/jpg"
+                        hidden
+                    >
+
+                    <button
+                        type="button"
+                        id="browseBtn"
+                        class="secondary-btn"
+                    >
+                        Browse Image
+                    </button>
+
+                    <p class="file-info">
+                        Supported formats: JPG, JPEG, PNG
+                    </p>
+
+                    <p class="file-info">
+                        Maximum file size: 10 MB
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="preview-container"
+                    id="previewContainer"
+                    hidden
+                >
+
+                    <img
+                        id="imagePreview"
+                        src=""
+                        alt="Uploaded road image preview"
+                    >
+
+                    <div class="preview-details">
+
+                        <p id="fileName">Selected image</p>
+
+                        <button
+                            type="button"
+                            id="removeImage"
+                            class="remove-btn"
+                        >
+                            Remove Image
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="analyzeBtn"
+                    class="primary-btn"
+                    disabled
+                >
+                    Analyze Road Image
+                </button>
+
+
+                <p class="demo-note">
+                    Upload an image to receive an AI-generated
+                    Pothole or Normal classification and confidence score.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- AI REPAIR VERIFICATION -->
+        <section
+            class="dashboard-section"
+            id="repair-verification"
+        >
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">AI POWERED FEATURE</p>
+
+                    <h2>Road Repair Verification</h2>
+
+                    <p>
+                        Compare road images before and after repair
+                        using PotholeSense AI.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="upload-card">
+
+                <div class="upload-icon">🛠️</div>
+
+                <h3>Verify Road Repair</h3>
+
+                <p>
+                    Upload before-repair and after-repair road images.
+                    The AI model will classify both images and display
+                    a comparison result.
+                </p>
+
+                <a
+                    href="/repair-verification"
+                    class="primary-btn"
+                    style="
+                        display: inline-block;
+                        text-decoration: none;
+                        text-align: center;
+                        margin-top: 20px;
+                    "
+                >
+                    Open Repair Verification →
+                </a>
+
+                <p class="demo-note">
+                    Prototype feature: AI image classification provides
+                    an indicative comparison, not definitive proof
+                    that a particular pothole has been repaired.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANALYSIS RESULT -->
+        <section class="dashboard-section" id="results">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">LATEST REPORT</p>
+                    <h2>Analysis Result</h2>
+                </div>
+            </div>
+
+
+            <div class="result-card" id="resultCard">
+
+                <div class="empty-result">
+
+                    <span>🔍</span>
+
+                    <h3>No Analysis Yet</h3>
+
+                    <p>
+                        Upload a road image to view the AI
+                        classification result.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANALYSIS HISTORY -->
+        <section class="dashboard-section" id="history">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR RECORDS</p>
+                    <h2>Analysis History</h2>
+                </div>
+            </div>
+
+
+            <div class="history-card">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>File Name</th>
+                            <th>Result</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTable">
+
+                        <tr>
+                            <td colspan="4" class="empty-history">
+                                No analysis records available.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE -->
+        <section class="dashboard-section" id="profile">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">ACCOUNT</p>
+                    <h2>My Profile</h2>
+                </div>
+            </div>
+
+
+            <div class="profile-card">
+
+                <div class="profile-avatar" id="profileAvatar">
+                    U
+                </div>
+
+                <div>
+
+                    <h3 id="profileName">Loading profile...</h3>
+
+                    <p id="profileEmail">
+                        Loading email...
+                    </p>
+
+                    <p>
+                        Account Type: Registered User
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+
+            © 2026 PotholeSense | AI-Based Road Condition Monitoring
+
+        </footer>
+
+    </main>
+
+
+    <script src="assets/js/dashboard.js"></script>
+
+</body>
+
+</html>

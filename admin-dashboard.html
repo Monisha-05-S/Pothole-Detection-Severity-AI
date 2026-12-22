@@ -1,0 +1,1018 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | PotholeSense</title>
+
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+
+    <style>
+
+        /* ==========================================
+           GENERAL
+        ========================================== */
+
+        .history-card {
+            overflow-x: auto;
+            background: white;
+            border-radius: 12px;
+        }
+
+        .history-card table {
+            width: 100%;
+            min-width: 1250px;
+            border-collapse: collapse;
+        }
+
+        .history-card th,
+        .history-card td {
+            padding: 14px;
+            text-align: left;
+            vertical-align: middle;
+            border-bottom: 1px solid #e5ebe4;
+        }
+
+        .history-card th {
+            white-space: nowrap;
+        }
+
+        .history-card td small {
+            display: block;
+            margin-top: 5px;
+            color: #718078;
+        }
+
+        .admin-status-control {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            min-width: 125px;
+        }
+
+        .status-select {
+            padding: 9px;
+            border: 1px solid #dce4dc;
+            border-radius: 7px;
+            background: white;
+        }
+
+        .status-update-btn {
+            padding: 9px 12px;
+            border: none;
+            border-radius: 7px;
+            background: #173d30;
+            color: white;
+            cursor: pointer;
+        }
+
+        .status-update-btn:hover {
+            background: #245b45;
+        }
+
+        .status-update-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .map-link {
+            color: #176b48;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .map-link:hover {
+            text-decoration: underline;
+        }
+
+        .system-status {
+            color: #176b48;
+            font-weight: 600;
+        }
+
+        .refresh-button {
+            padding: 10px 18px;
+            background: #173d30;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .refresh-button:hover {
+            background: #245b45;
+        }
+
+
+        /* ==========================================
+           AI SEVERITY ANALYTICS
+        ========================================== */
+
+        .severity-analytics {
+            margin-top: 30px;
+        }
+
+        .severity-analytics .section-heading {
+            margin-bottom: 18px;
+        }
+
+        .severity-analytics .section-heading p:not(.eyebrow) {
+            color: #718078;
+            font-size: 14px;
+            margin-top: 7px;
+        }
+
+        .severity-stat-card {
+            position: relative;
+            overflow: hidden;
+            min-height: 150px;
+            transition: transform 0.2s ease,
+                        box-shadow 0.2s ease;
+        }
+
+        .severity-stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+        }
+
+        .severity-stat-card .severity-icon {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .severity-stat-card p {
+            margin: 0 0 8px;
+            color: #718078;
+            font-size: 14px;
+        }
+
+        .severity-stat-card h2 {
+            margin: 0;
+            font-size: 30px;
+            color: #173d30;
+        }
+
+        .severity-normal .severity-icon {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .severity-low .severity-icon {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .severity-medium .severity-icon {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .severity-high .severity-icon {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .severity-description {
+            margin-top: 8px;
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+
+        /* ==========================================
+           SEVERITY DISTRIBUTION CHART
+        ========================================== */
+
+        .severity-chart-panel {
+            margin-top: 24px;
+            padding: 24px;
+            background: white;
+            border: 1px solid #e7eee8;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        .severity-chart-panel h3 {
+            margin: 0 0 7px;
+            color: #173d30;
+            font-size: 19px;
+        }
+
+        .severity-chart-subtitle {
+            margin: 0 0 25px;
+            color: #718078;
+            font-size: 13px;
+        }
+
+        .severity-chart-list {
+            display: grid;
+            gap: 22px;
+        }
+
+        .severity-chart-row {
+            display: grid;
+            grid-template-columns: 105px minmax(100px, 1fr) 90px;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .severity-chart-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #405248;
+        }
+
+        .severity-chart-track {
+            height: 13px;
+            background: #edf1ed;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .severity-chart-bar {
+            height: 100%;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+        }
+
+        .severity-chart-value {
+            text-align: right;
+            font-size: 13px;
+            color: #405248;
+            font-weight: 700;
+        }
+
+        .severity-chart-footer {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #e5ebe4;
+            color: #718078;
+            font-size: 12px;
+        }
+
+
+        /* ==========================================
+           REPAIR VERIFICATION SUMMARY
+        ========================================== */
+
+        .verification-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .verification-stat {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+            border: 1px solid #e7eee8;
+        }
+
+        .verification-stat p {
+            color: #718078;
+            margin: 8px 0;
+        }
+
+        .verification-stat h2 {
+            color: #173d30;
+            font-size: 28px;
+            margin: 0;
+        }
+
+
+        /* ==========================================
+           VERIFICATION TABLE
+        ========================================== */
+
+        .verification-table {
+            width: 100%;
+            min-width: 1250px;
+            border-collapse: collapse;
+        }
+
+        .verification-table th,
+        .verification-table td {
+            padding: 15px;
+            text-align: left;
+            vertical-align: middle;
+            border-bottom: 1px solid #e5ebe4;
+        }
+
+        .verification-table th {
+            background: #f5f8f5;
+            color: #294b3b;
+            white-space: nowrap;
+        }
+
+        .verification-table td {
+            color: #405248;
+        }
+
+
+        /* ==========================================
+           AI PREDICTION
+        ========================================== */
+
+        .prediction-pothole {
+            color: #c0392b;
+            font-weight: 700;
+        }
+
+        .prediction-normal {
+            color: #16804b;
+            font-weight: 700;
+        }
+
+
+        /* ==========================================
+           STATUS BADGES
+        ========================================== */
+
+        .verification-badge {
+            display: inline-block;
+            padding: 7px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            background: #e8f5ec;
+            color: #176b48;
+            white-space: nowrap;
+        }
+
+        .verification-badge.warning {
+            background: #fff2dc;
+            color: #9a6200;
+        }
+
+        .verification-badge.neutral {
+            background: #edf0f2;
+            color: #53616a;
+        }
+
+
+        /* ==========================================
+           IMAGE PREVIEW
+        ========================================== */
+
+        .verification-image {
+            width: 110px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 9px;
+            border: 1px solid #dce4dc;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .verification-image:hover {
+            transform: scale(1.05);
+        }
+
+        .image-unavailable {
+            color: #9a6a45;
+            font-size: 12px;
+        }
+
+        .verification-message {
+            padding: 22px;
+            text-align: center;
+            color: #718078;
+        }
+
+
+        /* ==========================================
+           RESPONSIVE
+        ========================================== */
+
+        @media(max-width: 600px) {
+
+            .main-content {
+                padding: 18px;
+            }
+
+            .verification-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading {
+                flex-wrap: wrap;
+            }
+
+            .severity-analytics .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .severity-chart-panel {
+                padding: 16px;
+            }
+
+            .severity-chart-row {
+                grid-template-columns: 75px minmax(60px, 1fr) 65px;
+                gap: 8px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ==========================================
+         SIDEBAR
+    ========================================== -->
+
+    <aside class="sidebar">
+
+        <a href="/" class="logo">PotholeSense</a>
+
+        <nav>
+
+            <a href="#overview" class="nav-link active">
+                Overview
+            </a>
+
+            <a href="#statistics" class="nav-link">
+                Statistics
+            </a>
+
+            <a href="#activity" class="nav-link">
+                Complaints
+            </a>
+
+            <a href="#repair-monitoring" class="nav-link">
+                Repair Verification
+            </a>
+
+            <a href="#system" class="nav-link">
+                System Status
+            </a>
+
+        </nav>
+
+        <a href="#" class="logout" id="adminLogout">
+            Logout
+        </a>
+
+    </aside>
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="dashboard-header">
+
+            <div>
+
+                <p class="eyebrow">
+                    ADMIN CONTROL PANEL
+                </p>
+
+                <h1>Admin Dashboard</h1>
+
+                <p class="subtitle">
+                    Monitor pothole reports, AI analysis and repair progress.
+                </p>
+
+            </div>
+
+            <div class="user-avatar">
+                A
+            </div>
+
+        </header>
+
+
+        <!-- ==========================================
+             OVERVIEW
+        ========================================== -->
+
+        <section class="stats-grid" id="overview">
+
+            <div class="stat-card">
+
+                <span class="stat-icon">👥</span>
+
+                <p>Registered Users</p>
+
+                <h2 id="adminUsers">0</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <span class="stat-icon">📷</span>
+
+                <p>Total Analyses</p>
+
+                <h2 id="adminAnalyses">0</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <span class="stat-icon">🕳️</span>
+
+                <p>Potholes Identified</p>
+
+                <h2 id="adminPotholes">0</h2>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             ANALYSIS STATISTICS
+        ========================================== -->
+
+        <section class="dashboard-section" id="statistics">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        PLATFORM INSIGHTS
+                    </p>
+
+                    <h2>Analysis Statistics</h2>
+
+                    <p>
+                        Monitor road classifications and AI-based
+                        pothole severity distribution.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- EXISTING STATISTICS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <span class="stat-icon">🛣️</span>
+
+                    <p>Normal Roads</p>
+
+                    <h2 id="adminNormal">0</h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span class="stat-icon">📊</span>
+
+                    <p>Pothole Percentage</p>
+
+                    <h2 id="potholePercentage">0%</h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span class="stat-icon">⚙️</span>
+
+                    <p>AI Model</p>
+
+                    <h2>YOLOv8</h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOUR-CLASS SEVERITY ANALYTICS -->
+
+            <div class="severity-analytics">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            FOUR-CLASS AI CLASSIFICATION
+                        </p>
+
+                        <h2>Severity Distribution</h2>
+
+                        <p>
+                            Live count of complaints classified by
+                            the PotholeSense severity model.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SEVERITY CARDS -->
+
+                <div class="stats-grid">
+
+                    <div class="stat-card severity-stat-card severity-normal">
+
+                        <span class="severity-icon">N</span>
+
+                        <p>Normal Roads</p>
+
+                        <h2 id="severityNormalCount">0</h2>
+
+                        <div class="severity-description">
+                            Classified as normal
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card severity-stat-card severity-low">
+
+                        <span class="severity-icon">L</span>
+
+                        <p>Low Severity</p>
+
+                        <h2 id="severityLowCount">0</h2>
+
+                        <div class="severity-description">
+                            Low-priority pothole reports
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card severity-stat-card severity-medium">
+
+                        <span class="severity-icon">M</span>
+
+                        <p>Medium Severity</p>
+
+                        <h2 id="severityMediumCount">0</h2>
+
+                        <div class="severity-description">
+                            Medium-priority pothole reports
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card severity-stat-card severity-high">
+
+                        <span class="severity-icon">H</span>
+
+                        <p>High Severity</p>
+
+                        <h2 id="severityHighCount">0</h2>
+
+                        <div class="severity-description">
+                            High-priority pothole reports
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SEVERITY DISTRIBUTION CHART -->
+
+                <div class="severity-chart-panel">
+
+                    <h3>Severity Distribution Chart</h3>
+
+                    <p class="severity-chart-subtitle">
+                        Comparison of AI-classified road conditions.
+                    </p>
+
+                    <div id="severityChart" aria-live="polite">
+
+                        <p class="severity-chart-footer">
+                            Loading severity data...
+                        </p>
+
+                    </div>
+
+                    <div
+                        class="severity-chart-footer"
+                        id="severityChartSummary"
+                    >
+                        Waiting for severity statistics...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             COMPLAINT MANAGEMENT
+        ========================================== -->
+
+        <section class="dashboard-section" id="activity">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        CITIZEN REPORTS
+                    </p>
+
+                    <h2>Complaint Management</h2>
+
+                    <p>
+                        Review submissions, inspect locations and update repair status.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="refresh-button"
+                    id="refreshAdmin"
+                >
+                    Refresh Records
+                </button>
+
+            </div>
+
+
+            <div class="history-card">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>User Details</th>
+                            <th>Image File</th>
+                            <th>AI Prediction</th>
+                            <th>Location</th>
+                            <th>Complaint Status</th>
+                            <th>Submitted Date</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="adminHistoryTable">
+
+                        <tr>
+                            <td colspan="7" class="empty-history">
+                                Loading complaint records...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             REPAIR VERIFICATION MONITORING
+        ========================================== -->
+
+        <section class="dashboard-section" id="repair-monitoring">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        AI REPAIR MONITORING
+                    </p>
+
+                    <h2>Repair Verification Monitoring</h2>
+
+                    <p>
+                        Compare before-and-after road images and monitor AI verification results.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="refresh-button"
+                    id="refreshVerifications"
+                >
+                    Refresh Verification
+                </button>
+
+            </div>
+
+
+            <!-- VERIFICATION SUMMARY -->
+
+            <div class="verification-summary">
+
+                <div class="verification-stat">
+
+                    <span>📋</span>
+
+                    <p>Total Verifications</p>
+
+                    <h2 id="totalVerifications">0</h2>
+
+                </div>
+
+
+                <div class="verification-stat">
+
+                    <span>✅</span>
+
+                    <p>Potentially Repaired</p>
+
+                    <h2 id="potentiallyRepaired">0</h2>
+
+                </div>
+
+
+                <div class="verification-stat">
+
+                    <span>⚠️</span>
+
+                    <p>Pothole Still Detected</p>
+
+                    <h2 id="stillDetected">0</h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- VERIFICATION HISTORY -->
+
+            <div class="history-card">
+
+                <table class="verification-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Citizen Details</th>
+                            <th>Before Image</th>
+                            <th>Before AI Result</th>
+                            <th>Before Confidence</th>
+                            <th>After Image</th>
+                            <th>After AI Result</th>
+                            <th>After Confidence</th>
+                            <th>Verification Status</th>
+                            <th>Date</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="verificationHistoryTable">
+
+                        <tr>
+                            <td colspan="10" class="verification-message">
+                                Loading verification records...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             SYSTEM STATUS
+        ========================================== -->
+
+        <section class="dashboard-section" id="system">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        SYSTEM MONITORING
+                    </p>
+
+                    <h2>System Overview</h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="profile-card">
+
+                <div class="profile-avatar">
+                    AI
+                </div>
+
+                <div>
+
+                    <h3>PotholeSense AI Platform</h3>
+
+                    <p class="system-status">
+                        Backend and AI integration configured.
+                    </p>
+
+                    <p>
+                        AI classification, citizen submissions and complaint
+                        status management are available when the Flask server
+                        and trained model are running.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="dashboard-footer">
+
+            © 2026 PotholeSense | Admin Control Panel
+
+        </footer>
+
+    </main>
+
+
+    <!-- ADMIN JAVASCRIPT -->
+
+    <script src="assets/js/admin.js"></script>
+
+
+    <!-- REPAIR VERIFICATION JAVASCRIPT -->
+
+    <script src="assets/js/repair-admin.js"></script>
+
+
+    <!-- DASHBOARD CONTROLS -->
+
+    <script>
+
+        document.getElementById("refreshAdmin")
+            ?.addEventListener("click", () => {
+
+                window.location.reload();
+
+            });
+
+
+        document.getElementById("adminLogout")
+            ?.addEventListener("click", async (event) => {
+
+                event.preventDefault();
+
+                try {
+
+                    await fetch("/api/logout", {
+                        method: "POST",
+                        credentials: "include"
+                    });
+
+                } finally {
+
+                    window.location.href = "/login";
+
+                }
+
+            });
+
+    </script>
+
+</body>
+
+</html>

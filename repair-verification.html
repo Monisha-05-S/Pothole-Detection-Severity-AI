@@ -1,0 +1,651 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PotholeSense | AI Repair Verification</title>
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f7f5;
+            color: #18352b;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .repair-page {
+            width: min(1120px, calc(100% - 40px));
+            margin: 0 auto;
+            padding: 30px 0 55px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .brand {
+            color: #173d30;
+            font-size: 22px;
+            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .back-link {
+            color: #315b49;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 11px 16px;
+            border: 1px solid #d8e4dc;
+            border-radius: 9px;
+            background: white;
+        }
+
+        .back-link:hover {
+            background: #eaf2ed;
+        }
+
+        .hero {
+            background: #173d30;
+            color: white;
+            border-radius: 20px;
+            padding: 34px;
+            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "✓";
+            position: absolute;
+            right: 45px;
+            top: 5px;
+            font-size: 150px;
+            line-height: 1;
+            color: rgba(255,255,255,0.06);
+            font-weight: 800;
+        }
+
+        .eyebrow {
+            color: #a8d5b8;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin: 0 0 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(27px, 4vw, 38px);
+            margin: 0 0 12px;
+            color: white;
+        }
+
+        .hero p:last-child {
+            max-width: 650px;
+            color: #d8e8df;
+            line-height: 1.7;
+            margin: 0;
+            font-size: 15px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .step {
+            background: white;
+            border: 1px solid #e1eae4;
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .step-number {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #e8f2eb;
+            color: #24533d;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .step strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .step small {
+            color: #77867d;
+            font-size: 11px;
+        }
+
+        .section-title {
+            margin: 0 0 7px;
+            font-size: 23px;
+        }
+
+        .section-description {
+            color: #75847b;
+            margin: 0 0 20px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .repair-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .image-card {
+            background: white;
+            border: 1px solid #e1eae4;
+            border-radius: 16px;
+            padding: 22px;
+            min-width: 0;
+            box-shadow: 0 5px 20px rgba(24, 53, 43, 0.035);
+        }
+
+        .image-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .image-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            background: #edf4ef;
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+        }
+
+        .image-card h3 {
+            margin: 0;
+            font-size: 17px;
+        }
+
+        .image-card-header small {
+            color: #829087;
+            display: block;
+            margin-top: 4px;
+            font-size: 12px;
+        }
+
+        .image-card-description {
+            color: #77867d;
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 14px 0;
+        }
+
+        .image-placeholder {
+            min-height: 235px;
+            border: 2px dashed #c8d8cd;
+            background: #f8faf8;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .placeholder-icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .image-placeholder strong {
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .image-placeholder p {
+            color: #829087;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .preview {
+            width: 100%;
+            height: 235px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-top: 14px;
+            display: none;
+            background: #edf2ee;
+        }
+
+        .file-details {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 9px;
+            background: #f1f6f2;
+        }
+
+        .file-name {
+            font-size: 12px;
+            color: #496052;
+            overflow-wrap: anywhere;
+        }
+
+        .remove-button {
+            border: 0;
+            background: transparent;
+            color: #b42318;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .choose-button {
+            display: inline-block;
+            margin-top: 17px;
+            padding: 11px 17px;
+            border: 0;
+            border-radius: 9px;
+            background: #e8f2eb;
+            color: #24533d;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .choose-button:hover {
+            background: #d9eadd;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .compare-area {
+            margin-top: 24px;
+            padding: 23px;
+            background: white;
+            border: 1px solid #e1eae4;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .compare-button {
+            width: min(100%, 390px);
+            padding: 15px 22px;
+            border: 0;
+            border-radius: 10px;
+            background: #173d30;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .compare-button:hover:not(:disabled) {
+            background: #245640;
+            transform: translateY(-1px);
+        }
+
+        .compare-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .compare-help {
+            color: #829087;
+            font-size: 12px;
+            margin: 12px 0 0;
+        }
+
+        .error-message {
+            display: none;
+            margin-top: 15px;
+            padding: 12px 15px;
+            border-radius: 9px;
+            background: #fff0ef;
+            color: #b42318;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        .result-section {
+            display: none;
+            margin-top: 28px;
+            padding: 24px;
+            background: white;
+            border: 1px solid #e1eae4;
+            border-radius: 16px;
+        }
+
+        .result-section h2 {
+            margin: 0 0 7px;
+            font-size: 22px;
+        }
+
+        .result-subtitle {
+            color: #829087;
+            font-size: 13px;
+            margin: 0 0 20px;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .result-card {
+            background: #f5f8f5;
+            border: 1px solid #e5ece6;
+            border-radius: 12px;
+            padding: 19px;
+        }
+
+        .result-card h3 {
+            margin: 0 0 15px;
+            font-size: 15px;
+        }
+
+        .result-card p {
+            color: #6d7e73;
+            font-size: 13px;
+            margin: 9px 0 0;
+        }
+
+        .result-card strong {
+            color: #244a37;
+        }
+
+        .verification-status {
+            margin-top: 17px;
+            padding: 17px;
+            border-radius: 11px;
+            background: #eaf4ed;
+            border: 1px solid #d6e8db;
+            color: #173d30;
+            font-size: 17px;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .notice {
+            color: #7a887f;
+            font-size: 12px;
+            line-height: 1.7;
+            margin: 15px 0 0;
+        }
+
+        .footer {
+            text-align: center;
+            color: #91a097;
+            font-size: 12px;
+            padding-top: 28px;
+        }
+
+        @media (max-width: 720px) {
+            .repair-page {
+                width: min(100% - 26px, 560px);
+                padding-top: 18px;
+            }
+
+            .hero {
+                padding: 25px 22px;
+            }
+
+            .hero::after {
+                right: 12px;
+                font-size: 100px;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .repair-grid,
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .image-card {
+                padding: 17px;
+            }
+
+            .topbar {
+                margin-bottom: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="repair-page">
+
+        <div class="topbar">
+            <a href="/" class="brand">PotholeSense</a>
+            <a href="/user-dashboard" class="back-link">← Back to Dashboard</a>
+        </div>
+
+        <header class="hero">
+            <p class="eyebrow">AI-POWERED ROAD MONITORING</p>
+            <h1>AI Repair Verification</h1>
+            <p>
+                Compare road conditions before and after repair.
+                Upload both images and let PotholeSense AI classify
+                the road condition for a preliminary comparison.
+            </p>
+        </header>
+
+        <section class="steps" aria-label="Verification steps">
+            <div class="step">
+                <span class="step-number">1</span>
+                <div>
+                    <strong>Upload Before Image</strong>
+                    <small>Original road condition</small>
+                </div>
+            </div>
+
+            <div class="step">
+                <span class="step-number">2</span>
+                <div>
+                    <strong>Upload After Image</strong>
+                    <small>Road after repair</small>
+                </div>
+            </div>
+
+            <div class="step">
+                <span class="step-number">3</span>
+                <div>
+                    <strong>Compare with AI</strong>
+                    <small>View both predictions</small>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Upload Road Images</h2>
+            <p class="section-description">
+                Select one image for each stage. JPG and PNG formats are supported.
+            </p>
+
+            <div class="repair-grid">
+
+                <!-- BEFORE IMAGE -->
+                <article class="image-card">
+                    <div class="image-card-header">
+                        <div class="image-icon">📷</div>
+                        <div>
+                            <h3>Before Repair</h3>
+                            <small>Original pothole condition</small>
+                        </div>
+                    </div>
+
+                    <p class="image-card-description">
+                        Choose an image showing the road before repair work.
+                    </p>
+
+                    <div class="image-placeholder" id="beforePlaceholder">
+                        <span class="placeholder-icon">🕳️</span>
+                        <strong>No image selected</strong>
+                        <p>Your before-repair image will appear here.</p>
+                    </div>
+
+                    <img
+                        id="beforePreview"
+                        class="preview"
+                        alt="Before repair image preview"
+                    >
+
+                    <div class="file-details" id="beforeFileDetails">
+                        <span class="file-name" id="beforeFileName"></span>
+                        <button type="button" class="remove-button" id="removeBefore">
+                            Remove
+                        </button>
+                    </div>
+
+                    <input
+                        type="file"
+                        id="beforeImage"
+                        class="file-input"
+                        accept="image/jpeg,image/png"
+                    >
+
+                    <button type="button" class="choose-button" id="chooseBeforeButton">
+                        + Choose Before Image
+                    </button>
+                </article>
+
+                <!-- AFTER IMAGE -->
+                <article class="image-card">
+                    <div class="image-card-header">
+                        <div class="image-icon">🛣️</div>
+                        <div>
+                            <h3>After Repair</h3>
+                            <small>Road condition after repair</small>
+                        </div>
+                    </div>
+
+                    <p class="image-card-description">
+                        Choose an image showing the road after repair work.
+                    </p>
+
+                    <div class="image-placeholder" id="afterPlaceholder">
+                        <span class="placeholder-icon">📸</span>
+                        <strong>No image selected</strong>
+                        <p>Your after-repair image will appear here.</p>
+                    </div>
+
+                    <img
+                        id="afterPreview"
+                        class="preview"
+                        alt="After repair image preview"
+                    >
+
+                    <div class="file-details" id="afterFileDetails">
+                        <span class="file-name" id="afterFileName"></span>
+                        <button type="button" class="remove-button" id="removeAfter">
+                            Remove
+                        </button>
+                    </div>
+
+                    <input
+                        type="file"
+                        id="afterImage"
+                        class="file-input"
+                        accept="image/jpeg,image/png"
+                    >
+
+                    <button type="button" class="choose-button" id="chooseAfterButton">
+                        + Choose After Image
+                    </button>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="compare-area">
+            <button
+                type="button"
+                id="compareButton"
+                class="compare-button"
+            >
+                ✨ Compare Images Using AI
+            </button>
+
+            <p class="compare-help">
+                Both images are required. Maximum 5 MB per image and 10 MB combined.
+            </p>
+
+            <p id="errorMessage" class="error-message" role="alert"></p>
+        </section>
+
+        <!-- RESULTS -->
+        <section id="resultSection" class="result-section">
+            <h2>AI Verification Results</h2>
+            <p class="result-subtitle">
+                Classification results for the two uploaded images.
+            </p>
+
+            <div class="result-grid">
+                <div class="result-card">
+                    <h3>📷 Before Repair</h3>
+                    <p>Prediction: <strong id="beforeResult">-</strong></p>
+                    <p>Confidence: <strong id="beforeConfidence">-</strong></p>
+                </div>
+
+                <div class="result-card">
+                    <h3>🛣️ After Repair</h3>
+                    <p>Prediction: <strong id="afterResult">-</strong></p>
+                    <p>Confidence: <strong id="afterConfidence">-</strong></p>
+                </div>
+            </div>
+
+            <div id="verificationStatus" class="verification-status"></div>
+
+            <p class="notice">
+                Note: This prototype compares AI image classifications. It does not
+                independently confirm that both images show the same physical pothole
+                or prove that repair work has been completed.
+            </p>
+        </section>
+
+        <footer class="footer">
+            © 2026 PotholeSense | AI-Based Road Condition Monitoring
+        </footer>
+
+    </main>
+
+    <script src="assets/js/repair-verification.js"></script>
+</body>
+</html>

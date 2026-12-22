@@ -1,0 +1,41 @@
+﻿# Python environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Training outputs
+runs/
+*.log
+
+# Original datasets
+dataset/
+dataset_original/
+dataset_severity/*
+
+# Keep severity labels for research documentation
+!dataset_severity/labels.csv
+
+# Uploaded images and repair evidence
+uploads/*
+!uploads/.gitkeep
+
+# Local databases
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# Secrets
+.env
+.env.*
+
+# Editors and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+backend/app_backup.py

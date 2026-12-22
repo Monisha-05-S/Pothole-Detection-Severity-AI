@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | PotholeSense</title>
+
+    <link rel="stylesheet" href="assets/css/auth.css">
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <!-- Left Section -->
+        <div class="auth-left">
+
+            <a href="index.html" class="brand">
+                PotholeSense
+            </a>
+
+            <div class="welcome-content">
+                <h1>Smarter Roads.<br>Safer Journeys.</h1>
+
+                <p>
+                    AI-powered road condition monitoring using
+                    YOLOv8 to identify potholes and support
+                    safer roads.
+                </p>
+            </div>
+
+            <p class="copyright">
+                © 2026 PotholeSense. All rights reserved.
+            </p>
+
+        </div>
+
+        <!-- Right Section -->
+        <div class="auth-right">
+
+            <div class="auth-box">
+
+                <a href="index.html" class="back-link">
+                    ← Back to Home
+                </a>
+
+                <h2>Welcome Back!</h2>
+
+                <p class="subtitle">
+                    Login to access your dashboard.
+                </p>
+
+                <form id="loginForm">
+
+                    <!-- Account Type -->
+                    <div class="form-group">
+
+                        <label for="role">Account Type</label>
+
+                        <select id="role" name="role" required>
+                            <option value="user">User</option>
+                            <option value="admin">Admin</option>
+                        </select>
+
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+
+                        <label for="password">Password</label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- Login Button -->
+                    <button type="submit" class="login-btn">
+                        Login
+                    </button>
+
+                </form>
+
+                <p class="register-text">
+                    Don't have an account?
+                    <a href="register.html">Create Account</a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="assets/js/auth.js"></script>
+
+</body>
+</html>
