@@ -184,10 +184,11 @@ def create_hosted_admin():
     print("Admin account created successfully!")
 
 
-# Run admin creation
+# ==========================================
+# AUTOMATIC HOSTED ADMIN CREATION
+# ==========================================
 
-# Admin account will be created manually through Render Shell.
-# create_hosted_admin()
+create_hosted_admin()
 # ==========================================
 # SEVERITY DATABASE STORAGE
 # ==========================================
