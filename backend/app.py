@@ -99,7 +99,94 @@ app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
 database.initialize_database()
 
+# ==========================================
+# ADMIN ACCOUNT CREATION FOR RENDER
+# ==========================================
 
+def create_hosted_admin():
+
+    admin_name = os.environ.get(
+        "POTHOLESENSE_ADMIN_NAME", ""
+    ).strip()
+
+    admin_email = os.environ.get(
+        "POTHOLESENSE_ADMIN_EMAIL", ""
+    ).strip().lower()
+
+    admin_phone = os.environ.get(
+        "POTHOLESENSE_ADMIN_PHONE", ""
+    ).strip()
+
+    admin_password = os.environ.get(
+        "POTHOLESENSE_ADMIN_PASSWORD", ""
+    )
+
+    # Check configuration
+
+    values = [
+        admin_name,
+        admin_email,
+        admin_phone,
+        admin_password
+    ]
+
+    if not any(values):
+        print("Admin setup skipped.")
+        return
+
+    if not all(values):
+        raise RuntimeError(
+            "Please configure all admin environment variables."
+        )
+
+    if "@" not in admin_email:
+        raise RuntimeError("Invalid admin email.")
+
+    if len(admin_phone) != 10 or not admin_phone.isdigit():
+        raise RuntimeError("Admin phone must contain 10 digits.")
+
+    if len(admin_password) < 12:
+        raise RuntimeError(
+            "Admin password must contain at least 12 characters."
+        )
+
+    # Check existing account
+
+    existing_admin = database.get_user_by_email(
+        admin_email
+    )
+
+    if existing_admin:
+
+        if existing_admin.get("role") == "admin":
+            print("Admin account already exists.")
+            return
+
+        raise RuntimeError(
+            "This email already belongs to a normal user."
+        )
+
+    # Create admin account
+
+    created = database.create_user(
+        admin_name,
+        admin_email,
+        admin_phone,
+        admin_password,
+        role="admin"
+    )
+
+    if not created:
+        raise RuntimeError(
+            "Admin account creation failed."
+        )
+
+    print("Admin account created successfully!")
+
+
+# Run admin creation
+
+create_hosted_admin()
 # ==========================================
 # SEVERITY DATABASE STORAGE
 # ==========================================
