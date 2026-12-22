@@ -1,613 +1,277 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monisha Sugumar | Portfolio</title>
 
-    <title>PotholeSense | AI Road Condition Monitoring</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
-    <meta name="description" content="PotholeSense uses YOLOv8 image classification to identify pothole and normal road images.">
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:#f4f6f9;
+    color:#333;
+    line-height:1.6;
+}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+header{
+    background:#2c3e50;
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+}
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+header h1{
+    font-size:3rem;
+}
 
-    <link rel="stylesheet" href="assets/css/style.css">
+header p{
+    font-size:1.2rem;
+    margin-top:10px;
+}
+
+.container{
+    width:85%;
+    margin:auto;
+    padding:40px 0;
+}
+
+section{
+    margin-bottom:40px;
+}
+
+h2{
+    color:#2c3e50;
+    margin-bottom:20px;
+    border-bottom:3px solid #3498db;
+    display:inline-block;
+    padding-bottom:5px;
+}
+
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.skills span{
+    background:#3498db;
+    color:white;
+    padding:8px 15px;
+    border-radius:20px;
+    font-size:0.9rem;
+}
+
+.project-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h3{
+    color:#2c3e50;
+    margin-bottom:10px;
+}
+
+.contact p{
+    margin-bottom:10px;
+}
+
+a{
+    color:#3498db;
+    text-decoration:none;
+}
+
+a:hover{
+    text-decoration:underline;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:15px;
+    background:#3498db;
+    color:white;
+    padding:12px 20px;
+    border-radius:5px;
+    text-decoration:none;
+}
+
+.btn:hover{
+    background:#2980b9;
+}
+
+footer{
+    background:#2c3e50;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+@media(max-width:768px){
+
+    header h1{
+        font-size:2rem;
+    }
+
+    .container{
+        width:90%;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
-
-<header class="topbar">
-
-    <a class="brand" href="#home">
-        <span class="brand-mark">P</span>
-        <span>Pothole<span class="brand-ai">Sense</span></span>
-    </a>
-
-    <nav class="nav" id="nav">
-        <a href="#home" class="active">Home</a>
-        <a href="#detector">Detection</a>
-        <a href="#workflow">Workflow</a>
-        <a href="#features">Features</a>
-        <a href="#about">About</a>
-    </nav>
-
-    <a href="/login" class="nav-cta">
-        Login <span>↗</span>
-    </a>
-
-    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">
-        ☰
-    </button>
-
+<header>
+    <h1>Monisha Sugumar</h1>
+    <p>Information Technology Student | Tech Enthusiast</p>
 </header>
 
+<div class="container">
 
-<main>
-
-<!-- HERO SECTION -->
-
-<section class="hero section" id="home">
-
-    <div class="hero-copy">
-
-        <div class="eyebrow">
-            <span class="pulse"></span>
-            AI POWERED ROAD SAFETY SYSTEM
-        </div>
-
-        <h1>
-            Smarter roads<br>
-            start with <span>better vision.</span>
-        </h1>
-
-        <p class="hero-lead">
-            An intelligent road condition monitoring system
-            using YOLOv8 image classification to identify
-            pothole and normal road images.
-        </p>
-
-        <div class="hero-actions">
-
-            <a href="#detector" class="btn btn-primary">
-                Explore Detection <span>→</span>
-            </a>
-
-            <a href="#workflow" class="text-link">
-                Discover how it works ↗
-            </a>
-
-        </div>
-
-        <div class="hero-note">
-            <span class="note-icon">✦</span>
-            YOLOv8 · AI Image Classification · Road Safety
-        </div>
-
-    </div>
-
-
-    <div class="hero-visual">
-
-        <div class="visual-frame">
-
-            <img
-                src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"
-                alt="Road landscape"
-            >
-
-            <div class="image-shade"></div>
-
-            <div class="scan-line"></div>
-
-            <div class="scan-tag">
-                <span class="scan-dot"></span>
-                ROAD IMAGE ANALYSIS
-            </div>
-
-            <div class="detection-card">
-
-                <div class="detection-top">
-                    <span>AI CLASSIFICATION</span>
-                    <span class="live-dot"></span>
-                </div>
-
-                <div class="detection-row">
-                    <span class="mini-box"></span>
-                    <span>Pothole / Normal</span>
-                    <strong>YOLOv8</strong>
-                </div>
-
-                <div class="detection-foot">
-                    Confidence-based classification
-                </div>
-
-            </div>
-
-            <div class="visual-caption">
-                <span>01 /</span>
-                See the road differently.
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- PROJECT HIGHLIGHTS -->
-
-<section class="stats-strip">
-
-    <div>
-        <strong>01</strong>
-        <span>Road Image<br>Input</span>
-    </div>
-
-    <div>
-        <strong>02</strong>
-        <span>Image<br>Preprocessing</span>
-    </div>
-
-    <div>
-        <strong>03</strong>
-        <span>YOLOv8<br>Classification</span>
-    </div>
-
-    <div>
-        <strong>04</strong>
-        <span>AI Prediction<br>Results</span>
-    </div>
-
-</section>
-
-
-<!-- DETECTION SECTION -->
-
-<section class="section detector-section" id="detector">
-
-    <div class="section-heading">
-
-        <div>
-            <div class="eyebrow">INTERACTIVE ANALYSIS MODULE</div>
-            <h2>Inspect a road image.</h2>
-        </div>
-
+    <section>
+        <h2>About Me</h2>
         <p>
-            Upload a road image to preview the input.
-            Sign in to use the complete AI analysis dashboard.
+            Motivated Information Technology student with strong interest in
+            Full-Stack Web Development, AI-driven applications, and cloud technologies.
+            Passionate about building innovative solutions and continuously learning
+            modern technologies.
         </p>
+    </section>
 
-    </div>
+    <section>
+        <h2>Technical Skills</h2>
 
-
-    <div class="detector-layout">
-
-
-        <!-- IMAGE UPLOAD -->
-
-        <div class="upload-panel">
-
-            <div class="panel-label">
-                <span class="step-number">01</span>
-                IMAGE INPUT
-            </div>
-
-
-            <label class="drop-zone" id="dropZone" for="imageInput">
-
-                <input
-                    type="file"
-                    id="imageInput"
-                    accept="image/jpeg,image/png,image/jpg"
-                    hidden
-                >
-
-                <div class="upload-content" id="uploadContent">
-
-                    <div class="upload-icon">↑</div>
-
-                    <h3>Upload road image</h3>
-
-                    <p>
-                        Drag and drop your image or
-                        <span>browse files</span>
-                    </p>
-
-                    <small>
-                        Supported formats: JPG, JPEG, PNG
-                    </small>
-
-                    <small>
-                        Maximum file size: 10 MB
-                    </small>
-
-                </div>
-
-
-                <img
-                    id="imagePreview"
-                    class="image-preview"
-                    alt="Uploaded road image preview"
-                    hidden
-                >
-
-            </label>
-
-
-            <div class="file-info" id="fileInfo" hidden>
-
-                <span id="fileName"></span>
-
-                <button id="removeImage" type="button">
-                    Remove image ×
-                </button>
-
-            </div>
-
-
-            <a
-                href="/login"
-                class="btn btn-primary analyze-btn"
-                style="display:flex; justify-content:center; text-decoration:none;"
-            >
-                Login to Analyze <span>→</span>
-            </a>
-
-
-            <p class="privacy-note">
-                Full AI analysis is available through your
-                authenticated user dashboard.
-            </p>
-
-        </div>
-
-
-
-        <!-- RESULT PANEL -->
-
-        <div class="result-panel">
-
-            <div class="panel-label">
-                <span class="step-number">02</span>
-                ANALYSIS OUTPUT
-            </div>
-
-
-            <div class="result-empty" id="resultEmpty">
-
-                <div class="empty-illustration">
-
-                    <div class="empty-sun"></div>
-
-                    <div class="empty-road"></div>
-
-                    <div class="empty-pin">⌖</div>
-
-                </div>
-
-                <h3>Ready for analysis</h3>
-
-                <p>
-                    Upload a road image and log in to access
-                    the AI classification feature.
-                </p>
-
-                <span class="status-pill">
-                    <i></i>
-                    LOGIN REQUIRED
-                </span>
-
-            </div>
-
-
-            <div class="result-message" id="resultMessage" hidden>
-
-                <div class="message-icon">ⓘ</div>
-
-                <div>
-
-                    <strong>AI analysis available after login</strong>
-
-                    <p>
-                        Sign in to upload road images and receive
-                        Pothole or Normal classification results.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="severity-legend">
-
-                <div>
-                    <span class="severity-dot low"></span>
-                    <b>Pothole</b>
-                    <small>Road damage class</small>
-                </div>
-
-                <div>
-                    <span class="severity-dot medium"></span>
-                    <b>Normal</b>
-                    <small>Normal road class</small>
-                </div>
-
-                <div>
-                    <span class="severity-dot high"></span>
-                    <b>Confidence</b>
-                    <small>Model prediction score</small>
-                </div>
-
-            </div>
-
-
-            <p class="disclaimer">
-                Predictions depend on the trained model and
-                image quality. Classification confidence does
-                not represent physical pothole depth or severity.
-            </p>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- WORKFLOW -->
-
-<section class="workflow-section section" id="workflow">
-
-    <div class="section-heading">
-
-        <div>
-            <div class="eyebrow">SYSTEM WORKFLOW</div>
-            <h2>From image to insight.</h2>
-        </div>
-
-        <p>
-            A structured pipeline for classifying road images
-            and presenting AI-generated results.
-        </p>
-
-    </div>
-
-
-    <div class="workflow-grid">
-
-
-        <article class="workflow-card">
-
-            <span class="card-index">01</span>
-
-            <div class="workflow-icon">▧</div>
-
-            <h3>Image Acquisition</h3>
-
-            <p>
-                A road image is uploaded through the
-                PotholeSense web interface.
-            </p>
-
-            <div class="card-line"></div>
-
-        </article>
-
-
-        <article class="workflow-card">
-
-            <span class="card-index">02</span>
-
-            <div class="workflow-icon">◎</div>
-
-            <h3>Image Processing</h3>
-
-            <p>
-                The input image is prepared for
-                YOLOv8 classification.
-            </p>
-
-            <div class="card-line"></div>
-
-        </article>
-
-
-        <article class="workflow-card">
-
-            <span class="card-index">03</span>
-
-            <div class="workflow-icon">◈</div>
-
-            <h3>AI Classification</h3>
-
-            <p>
-                The trained model predicts whether
-                the image belongs to the Pothole or Normal class.
-            </p>
-
-            <div class="card-line"></div>
-
-        </article>
-
-
-        <article class="workflow-card">
-
-            <span class="card-index">04</span>
-
-            <div class="workflow-icon">▤</div>
-
-            <h3>Result Presentation</h3>
-
-            <p>
-                The predicted class and confidence
-                are displayed in the user dashboard.
-            </p>
-
-            <div class="card-line"></div>
-
-        </article>
-
-
-    </div>
-
-</section>
-
-
-<!-- FEATURES -->
-
-<section class="features-section section" id="features">
-
-    <div class="section-heading">
-
-        <div>
-            <div class="eyebrow">CORE CAPABILITIES</div>
-            <h2>Designed for clearer inspection.</h2>
-        </div>
-
-        <p>
-            An AI-powered approach combining road image
-            classification with a user-friendly web interface.
-        </p>
-
-    </div>
-
-
-    <div class="feature-grid">
-
-        <article class="feature-card">
-            <div class="feature-icon">⌕</div>
-            <h3>Automated Classification</h3>
-            <p>
-                YOLOv8 classifies road images into
-                Pothole and Normal categories.
-            </p>
-        </article>
-
-
-        <article class="feature-card">
-            <div class="feature-icon">◉</div>
-            <h3>Confidence Score</h3>
-            <p>
-                Display the model's confidence
-                for each predicted class.
-            </p>
-        </article>
-
-
-        <article class="feature-card">
-            <div class="feature-icon">▣</div>
-            <h3>Image-Based Analysis</h3>
-            <p>
-                Upload road images through an
-                easy-to-use web interface.
-            </p>
-        </article>
-
-
-        <article class="feature-card">
-            <div class="feature-icon">▤</div>
-            <h3>Analysis History</h3>
-            <p>
-                Access previously analysed images
-                and their classification results.
-            </p>
-        </article>
-
-    </div>
-
-</section>
-
-
-<!-- ABOUT -->
-
-<section class="about-section section" id="about">
-
-    <div class="about-visual">
-
-        <div class="about-grid"></div>
-
-        <div class="about-symbol">
-            P<span>S</span>
-        </div>
-
-        <div class="about-stamp">
-            ROAD<br>
-            SAFETY<br>
-            TECHNOLOGY
-        </div>
-
-    </div>
-
-
-    <div class="about-copy">
-
-        <div class="eyebrow">ABOUT THE PROJECT</div>
-
-        <h2>
-            Turning road images into useful information.
-        </h2>
-
-        <p>
-            PotholeSense is an academic project that explores
-            road condition monitoring using YOLOv8 image
-            classification. It aims to identify pothole and
-            normal road images and present the prediction
-            through a simple web-based platform.
-        </p>
-
-        <p class="about-caution">
-            The current dataset supports two-class image
-            classification. It does not independently establish
-            pothole location, physical depth or severity.
-        </p>
-
-
-        <div class="tech-tags">
-
-            <span>YOLOv8</span>
-            <span>Python</span>
-            <span>Flask</span>
-            <span>OpenCV</span>
-            <span>SQLite</span>
-            <span>HTML</span>
-            <span>CSS</span>
+        <div class="skills">
+            <span>HTML5</span>
+            <span>CSS3</span>
             <span>JavaScript</span>
+            <span>PHP</span>
+            <span>Python</span>
+            <span>MySQL</span>
+            <span>MongoDB</span>
+            <span>React.js</span>
+            <span>Java</span>
+            <span>Node.js</span>
+            <span>Express.js</span>
+            <span>Git</span>
+            <span>GitHub</span>
+            <span>VS Code</span>
+            <span>Oracle Cloud</span>
+            <span>REST APIs</span>
+            <span>Responsive Web Design</span>
+        </div>
+    </section>
+
+    <section>
+        <h2>Featured Projects</h2>
+
+        <div class="project-grid">
+
+            <div class="card">
+                <h3>Student Management System</h3>
+                <p>
+                    Developed a secure CRUD-based web application using PHP and MySQL
+                    to manage student records with authentication and responsive design.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Smart Bin using AIoT</h3>
+                <p>
+                    AI-powered waste management system that classifies waste and
+                    monitors bin levels in real-time through sensor integration.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Road Safety Accident Analysis</h3>
+                <p>
+                    Machine learning project focused on analyzing traffic accidents
+                    and predicting accident-prone locations for improved road safety.
+                </p>
+            </div>
 
         </div>
+    </section>
 
-    </div>
+    <section>
+        <h2>Education</h2>
 
-</section>
+        <div class="card">
+            <h3>B.Tech Information Technology</h3>
+            <p>Tagore Engineering College, Chennai</p>
+            <p>Expected Graduation: 2027</p>
+            <p>CGPA: 8.7 / 10</p>
+        </div>
+    </section>
 
-</main>
+    <section>
+        <h2>Certifications</h2>
 
+        <div class="card">
+            <ul>
+                <li>Oracle Cloud Infrastructure 2025 AI Foundations Associate</li>
+                <li>Oracle Cloud Infrastructure Foundations Associate</li>
+                <li>NPTEL - Data Structures & Algorithms</li>
+                <li>IBM - Introduction to Data Concepts</li>
+                <li>TCS iON Career Edge</li>
+            </ul>
+        </div>
+    </section>
 
-<!-- FOOTER -->
+    <section>
+        <h2>Contact</h2>
 
-<footer class="footer">
+        <div class="card contact">
 
-    <a class="brand" href="#home">
-        <span class="brand-mark">P</span>
-        <span>Pothole<span class="brand-ai">Sense</span></span>
-    </a>
+            <p><strong>Email:</strong> monishasugumar10@gmail.com</p>
 
-    <p>
-        Academic Project | AI-Based Road Condition Monitoring
-    </p>
+            <p><strong>Phone:</strong> +91 7639924348</p>
 
-    <a href="#home">Back to top ↑</a>
+            <p>
+                <strong>GitHub:</strong>
+                <a href="https://github.com/Monisha-05-S" target="_blank">
+                    github.com/Monisha-05-S
+                </a>
+            </p>
 
+            <p>
+                <strong>LinkedIn:</strong>
+                <a href="https://linkedin.com/in/monisha-sugumar-66a679324" target="_blank">
+                    linkedin.com/in/monisha-sugumar
+                </a>
+            </p>
+
+            <a href="Resume.pdf" download class="btn">
+                Download Resume
+            </a>
+
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p>© 2026 Monisha Sugumar | Personal Portfolio Website</p>
 </footer>
-
-
-<script src="assets/js/script.js"></script>
 
 </body>
 </html>
