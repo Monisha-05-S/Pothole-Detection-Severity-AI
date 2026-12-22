@@ -186,7 +186,8 @@ def create_hosted_admin():
 
 # Run admin creation
 
-create_hosted_admin()
+# Admin account will be created manually through Render Shell.
+# create_hosted_admin()
 # ==========================================
 # SEVERITY DATABASE STORAGE
 # ==========================================
