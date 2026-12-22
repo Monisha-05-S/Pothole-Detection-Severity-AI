@@ -2,7 +2,8 @@
 flask
 flask-cors
 ultralytics
-opencv-python
+opencv-python-headless
 pillow
 numpy
 werkzeug
+gunicorn
